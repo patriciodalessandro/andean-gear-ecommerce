@@ -1,26 +1,112 @@
-# Práctica integradora — Backend I, clase 15
+# Andean Gear — E-commerce Platform
 
-**Reconstrucción aproximada**, no copia exacta de la computadora original.
+Andean Gear is an e-commerce application focused on outdoor equipment, trekking gear and mountain apparel.
 
-## Estado alcanzado
-- Express con CommonJS.
-- Handlebars configurado (sin vistas funcionales implementadas todavía).
-- MongoDB Atlas conectado con Mongoose antes de iniciar el servidor.
-- Modelo de productos con `title`, `description`, `price`, `stock`, `status`, `code`, `category` y `thumbnails`.
-- `GET /api/products` implementado y probado: respondió `{ "status": "success", "payload": [] }` con la base vacía.
+The project provides a REST API for product catalog and shopping cart management, using MongoDB for persistent data storage.
 
-## Cómo ejecutar
-1. Instalar Node.js si no está instalado.
-2. Abrir una terminal en esta carpeta.
-3. Ejecutar `npm install`.
-4. Copiar `.env.example` como `.env` y reemplazar la URI de ejemplo por tu conexión de MongoDB Atlas. **Nunca publicar `.env`**.
-5. Ejecutar `npm start`.
-6. En Postman: `GET http://localhost:8080/api/products`.
+## Technologies
 
-## Próximo paso de la clase
-Implementar `POST /api/products`, aprendiendo a leer `req.body` y a usar `productModel.create()`.
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- Mongoose Paginate v2
+- Handlebars
+- Multer
+- Git & GitHub
 
-## Advertencias
-- Las versiones de dependencias del package.json son una reconstrucción orientativa, no las versiones verificadas de la PC de casa.
-- No incluye `node_modules`, `.env` real, productos de MongoDB ni archivos que no quedaron documentados en la conversación.
-- La conexión de Atlas que funcionó en la PC de casa usaba una **Legacy URI String** (`mongodb://` con tres hosts), porque el DNS local bloqueaba la consulta TXT de `mongodb+srv://`. En otra PC puede funcionar la URI SRV normal.
+## Features
+
+### Product management
+
+- Create, retrieve, update and delete products.
+- Product pagination.
+- Filtering by category and availability.
+- Price sorting in ascending or descending order.
+- Dynamic pagination links.
+- Product data validation.
+
+### Shopping cart management
+
+- Create and retrieve shopping carts.
+- Add products to a cart.
+- Update product quantities.
+- Remove individual products.
+- Replace the entire cart content.
+- Clear shopping carts.
+- Retrieve product details through Mongoose population.
+
+## API Endpoints
+
+### Products
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/products` | Retrieve products with pagination and filters |
+| GET | `/api/products/:pid` | Retrieve a product by ID |
+| POST | `/api/products` | Create a product |
+| PUT | `/api/products/:pid` | Update a product |
+| DELETE | `/api/products/:pid` | Delete a product |
+
+### Shopping carts
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/carts` | Create a cart |
+| GET | `/api/carts/:cid` | Retrieve a cart with product details |
+| POST | `/api/carts/:cid/products/:pid` | Add a product |
+| PUT | `/api/carts/:cid` | Replace cart content |
+| PUT | `/api/carts/:cid/products/:pid` | Update product quantity |
+| DELETE | `/api/carts/:cid/products/:pid` | Remove a product |
+| DELETE | `/api/carts/:cid` | Clear a cart |
+
+## Query Parameters
+
+The product catalog supports the following optional query parameters:
+
+| Parameter | Description | Default |
+|---|---|---|
+| `page` | Page number | `1` |
+| `limit` | Products per page | `10` |
+| `sort` | Price sorting (`asc` or `desc`) | No explicit sorting |
+| `query` | Category or availability (`true` or `false`) | No filter |
+
+Example:
+
+`GET /api/products?page=1&limit=5&sort=asc&query=trekking`
+
+## Installation
+
+### Requirements
+
+- Node.js
+- npm
+- MongoDB database
+
+### Setup
+
+1. Clone the repository.
+2. Install dependencies using `npm install`.
+3. Create a `.env` file based on `.env.example`.
+4. Configure the MongoDB connection using the `MONGO_URL` environment variable.
+5. Start the application using `npm start`.
+
+The application runs locally at `http://localhost:8080`.
+
+## Project Status
+
+The REST API is implemented and has been manually tested using Postman.
+
+Server-rendered views using Handlebars are currently under development.
+
+## Roadmap
+
+- [x] Product CRUD operations
+- [x] MongoDB persistence
+- [x] Pagination, filtering and sorting
+- [x] Shopping cart management
+- [x] Product population
+- [ ] Product catalog views
+- [ ] Shopping cart views
+- [ ] User authentication and authorization
+- [ ] Checkout and order management
