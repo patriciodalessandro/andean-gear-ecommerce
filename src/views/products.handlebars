@@ -3,7 +3,14 @@
 
 <ul>{{#each products}}
 <li>
-    <p>{{title}}</p>
-    <p>{{price}}</p>
+    <h2>{{title}}</h2>
+    <p>{{description}} </p>
+    <p>$ {{price}}</p>
+    <p>Categoría: {{category}}</p>
+    <p>Stock: {{stock}} </p>
+    {{#if status}}<p>Disponible </p>
+    {{else}}<p>No disponible</p>{{/if}}
 </li>
 {{/each}}</ul>
+
+{{#if hasPrevPage}}<a href="/products?page={{prevPage}}&limit={{limit}}">anterior</a>{{/if}} <p>Pagina {{page}} de {{totalPages}} </p>{{#if hasNextPage}}<a href="/products?page={{nextPage}}&limit={{limit}}">siguiente</a>{{/if}}
