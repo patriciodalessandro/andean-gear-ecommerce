@@ -1,10 +1,10 @@
 {
   "name": "andean-gear-ecommerce",
   "version": "1.0.0",
-  "description": "**Reconstrucción aproximada**, no copia exacta de la computadora original.",
-  "main": "index.js",
+  "description": "E-commerce platform for outdoor equipment and trekking gear.",
+  "main": "src/app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/app.js"
   },
   "keywords": [],
   "author": "",

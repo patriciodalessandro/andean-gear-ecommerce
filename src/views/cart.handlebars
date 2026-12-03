@@ -1,20 +1,21 @@
 <h1>Mi carrito</h1>
 
 {{#if products}}<ul>{{#each products}}
-<li>
+<li data-product-id="{{product._id}}" data-cart-id="{{../cartId}}" data-price="{{product.price}}" >
     <h2>{{product.title}}</h2>
     <p>{{product.description}} </p>
     <p>$ {{product.price}}</p>
-    <p>Cantidad: {{quantity}}</p>
-    <input type="number" value="{{quantity}}" min="1" step="1">
-    <button class="actualizarCantidad" data-product-id="{{product._id}}" data-cart-id="{{../cartId}}">Actualizar cantidad</button>
-    <button class="eliminarProducto" data-product-id="{{product._id}}" data-cart-id="{{../cartId}}">Eliminar producto</button>
+    <button class="modificarCantidad" data-action="decrementar">-</button><input data-quantity="{{quantity}}" class="cantidadProducto" type="number" value="{{quantity}}" min="1" step="1"><button data-action="incrementar" class="modificarCantidad">+</button>
+    <button class="eliminarProducto">Eliminar producto</button>
 </li>
 {{/each}}</ul>
 <button id="vaciarCarrito" data-cart-id="{{cartId}}">Vaciar carrito</button>
 {{else}} <p>El carrito está vacío</p>
 {{/if}}
 
+<p>Total de la compra: $<span id="totalCarrito">{{total}}</span></p>
+
+{{#if products}}<button id="finalizarCompra" data-cart-id="{{cartId}}">Finalizar compra</button>{{/if}}
 
 <br><br> <a href="/products">volver a la tienda</a>
 

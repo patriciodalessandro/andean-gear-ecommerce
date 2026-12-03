@@ -2,7 +2,7 @@
 
 Andean Gear is an e-commerce application focused on outdoor equipment, trekking gear and mountain apparel.
 
-The project provides a REST API for product catalog and shopping cart management, using MongoDB for persistent data storage.
+The project combines a REST API with server-rendered views, providing a functional product catalog and an interactive shopping cart with persistent data storage using MongoDB.
 
 ## Technologies
 
@@ -12,6 +12,9 @@ The project provides a REST API for product catalog and shopping cart management
 - Mongoose
 - Mongoose Paginate v2
 - Handlebars
+- JavaScript (ES6+)
+- Fetch API
+- Web Storage API (localStorage)
 - Multer
 - Git & GitHub
 
@@ -35,6 +38,17 @@ The project provides a REST API for product catalog and shopping cart management
 - Replace the entire cart content.
 - Clear shopping carts.
 - Retrieve product details through Mongoose population.
+
+### User interface
+
+- Server-rendered views using Handlebars.
+- Paginated product catalog.
+- Shopping cart persistence through MongoDB and localStorage.
+- Interactive quantity controls.
+- Manual quantity editing.
+- Quantity validation and restoration of invalid inputs.
+- Dynamic cart total calculation without page reloads when quantities change.
+- Simulated checkout with user confirmation.
 
 ## API Endpoints
 
@@ -62,7 +76,7 @@ The project provides a REST API for product catalog and shopping cart management
 
 ## Query Parameters
 
-The product catalog supports the following optional query parameters:
+The product API supports the following optional query parameters:
 
 | Parameter | Description | Default |
 |---|---|---|
@@ -75,6 +89,14 @@ Example:
 
 `GET /api/products?page=1&limit=5&sort=asc&query=trekking`
 
+## Application Views
+
+| Route | Description |
+|---|---|
+| `/` | Home page |
+| `/products` | Paginated product catalog |
+| `/carts/:cid` | Shopping cart details and management |
+
 ## Installation
 
 ### Requirements
@@ -85,19 +107,43 @@ Example:
 
 ### Setup
 
-1. Clone the repository.
-2. Install dependencies using `npm install`.
-3. Create a `.env` file based on `.env.example`.
-4. Configure the MongoDB connection using the `MONGO_URL` environment variable.
-5. Start the application using `npm start`.
+1. Clone the repository:
+
+   `git clone https://github.com/patriciodalessandro/andean-gear-ecommerce.git`
+
+2. Enter the project directory:
+
+   `cd andean-gear-ecommerce`
+
+3. Install dependencies:
+
+   `npm install`
+
+4. Create a `.env` file based on `.env.example`.
+
+5. Configure the MongoDB connection using the `MONGO_URL` environment variable.
+
+6. Start the application:
+
+   `npm start`
 
 The application runs locally at `http://localhost:8080`.
 
+Products can be created through the product API to populate an initially empty database.
+
+## Testing
+
+The REST API has been manually tested using Postman.
+
+The user interface has been manually tested in the browser, including product pagination, cart persistence, quantity updates, input validation, total calculation, product removal and simulated checkout.
+
 ## Project Status
 
-The REST API is implemented and has been manually tested using Postman.
+The core functionality is complete.
 
-Server-rendered views using Handlebars are currently under development.
+This project was developed as the final project for the Backend I course at Coderhouse and extended with additional shopping cart and user interface functionality.
+
+The checkout process is a simulation. It does not process payments, create orders or update inventory.
 
 ## Roadmap
 
@@ -106,7 +152,13 @@ Server-rendered views using Handlebars are currently under development.
 - [x] Pagination, filtering and sorting
 - [x] Shopping cart management
 - [x] Product population
-- [ ] Product catalog views
-- [ ] Shopping cart views
+- [x] Product catalog views
+- [x] Shopping cart views
+- [x] Dynamic quantity controls
+- [x] Dynamic cart total calculation
+- [x] Simulated checkout
+- [ ] Responsive design and visual improvements
 - [ ] User authentication and authorization
+- [ ] Automated testing
 - [ ] Checkout and order management
+- [ ] Production deployment

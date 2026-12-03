@@ -56,9 +56,14 @@ router.get("/carts/:cid", async(req, res) => {
                 message: "No existe ningún carrito con ese id"
             });
         }
+        const total = cart.products.reduce((acumulador, product)=>{
+            return acumulador + (product.quantity * product.product.price)
+        },0); 
+
         return res.render("cart",{
             cartId: cart._id.toString(),
-            products: cart.products
+            products: cart.products,
+            total: total
         });
         
     } catch (error) {
