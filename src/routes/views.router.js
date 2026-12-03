@@ -1,11 +1,13 @@
 const express = require("express");
 const router = express.Router();
 const productModel = require("../models/product.model");
+const cartModel = require("../models/cart.model");
 
+//vista del index
 router.get("/", (req,res)=>{
     res.render("index")
 })
-
+//vista de products
 router.get("/products", async (req, res) => {
     try {
         const {page= 1, limit=10} = req.query;
@@ -43,6 +45,30 @@ router.get("/products", async (req, res) => {
     };
    
 });
+
+router.get("/carts/:cid", async(req, res) => {
+    try {
+        const cid = req.params.cid;
+        const cart = await cartModel.findById(cid).populate("products.product").lean();
+        if(!cart){
+            return res.status(404).json({
+                status: "error",
+                message: "No existe ningún carrito con ese id"
+            });
+        }
+        return res.render("cart",{
+            cartId: cart._id.toString(),
+            products: cart.products
+        });
+        
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            status: "error",
+            message: "Error al obtener el carrito"
+        });
+    }
+})
 
 
 module.exports = router;
